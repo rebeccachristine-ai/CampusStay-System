@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - CampusStay</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .left-panel {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left-panel h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .left-panel p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+
+        .benefits {
+            list-style: none;
+        }
+
+        .benefits li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .benefits li::before {
+            content: '✓';
+            background: rgba(255,255,255,0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .right-panel {
+            padding: 3rem;
+        }
+
+        .form-header {
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: #666;
+        }
+
+        .form-header a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-hint {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .password-strength {
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .strength-weak { width: 33%; background: #e74c3c; }
+        .strength-medium { width: 66%; background: #f39c12; }
+        .strength-strong { width: 100%; background: #27ae60; }
+
+        .name-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-top: 0.2rem;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                padding: 2rem;
+            }
+
+            .right-panel {
+                padding: 2rem;
+            }
+
+            .name-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <h1>🏠 CampusStay</h1>
+            <p>Join thousands of students who have found their perfect home near campus.</p>
+            <ul class="benefits">
+                <li>Access verified student housing</li>
+                <li>Save and compare properties</li>
+                <li>Schedule property viewings</li>
+                <li>Connect directly with landlords</li>
+                <li>Read honest student reviews</li>
+            </ul>
+        </div>
+
+        <div class="right-panel">
+            <div class="form-header">
+                <h2>Create Your Account</h2>
+                <p>Already have an account? <a href="login.html">Sign In</a></p>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                Account created successfully! Redirecting to dashboard...
+            </div>
+
+            <form id="registrationForm" novalidate>
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="student@university.ac.ke">
+                    <p class="input-hint">Use your university email for faster verification</p>
+                    <p class="error-message" id="emailError">Please enter a valid email address</p>
+                </div>
+
+                <div class="name-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" id="firstName" name="firstName" required placeholder="John">
+                        <p class="error-message" id="firstNameError">First name is required</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" id="lastName" name="lastName" required placeholder="Doe">
+                        <p class="error-message" id="lastNameError">Last name is required</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender <span class="required">*</span></label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Select your gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                        <option value="prefer-not">Prefer not to say</option>
+                    </select>
+                    <p class="error-message" id="genderError">Please select your gender</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" required placeholder="Create a strong password">
+                    <div class="password-strength">
+                        <div class="password-strength-bar" id="strengthBar"></div>
+                    </div>
+                    <p class="input-hint" id="strengthText">Password must be at least 8 characters</p>
+                    <p class="error-message" id="passwordError">Password must be at least 8 characters</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Re-enter your password">
+                    <p class="error-message" id="confirmPasswordError">Passwords do not match</p>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="#" style="color: #667eea; text-decoration: none;">Terms of Service</a> and <a href="#" style="color: #667eea; text-decoration: none;">Privacy Policy</a></label>
+                </div>
+                <p class="error-message" id="termsError" style="margin-top: -1rem; margin-bottom: 1rem;">You must accept the terms and conditions</p>
+
+                <button type="submit" class="btn-submit" id="submitBtn">Create Account</button>
+            </form>
+
+            <div class="back-link">
+                <a href="index.html">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const email = document.getElementById('email');
+        const firstName = document.getElementById('firstName');
+        const lastName = document.getElementById('lastName');
+        const gender = document.getElementById('gender');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+        const terms = document.getElementById('terms');
+        const submitBtn = document.getElementById('submitBtn');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+        const successMessage = document.getElementById('successMessage');
+
+        // Email validation
+        email.addEventListener('blur', function() {
+            const emailError = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(email.value)) {
+                emailError.style.display = 'block';
+                email.style.borderColor = '#e74c3c';
+            } else {
+                emailError.style.display = 'none';
+                email.style.borderColor = '#27ae60';
+            }
+        });
+
+        // First name validation
+        firstName.addEventListener('blur', function() {
+            const firstNameError = document.getElementById('firstNameError');
+            
+            if (firstName.value.trim().length < 2) {
+                firstNameError.style.display = 'block';
+                firstName.style.borderColor = '#e74c3c';
+            } else {
+                firstNameError.style.display = 'none';
+                firstName.style.borderColor = '#27ae60';
+            }
+        });
+
+        // Last name validation
+        lastName.addEventListener('blur', function() {
+            const lastNameError = document.getElementById('lastNameError');
+            
+            if (lastName.value.trim().length < 2) {
+                lastNameError.style.display = 'block';
+                lastName.style.borderColor = '#e74c3c';
+            } else {
+                lastNameError.style.display = 'none';
+                lastName.style.borderColor = '#27ae60';
+            }
+        });
+
+        // Gender validation
+        gender.addEventListener('change', function() {
+            const genderError = document.getElementById('genderError');
+            
+            if (gender.value === '') {
+                genderError.style.display = 'block';
+                gender.style.borderColor = '#e74c3c';
+            } else {
+                genderError.style.display = 'none';
+                gender.style.borderColor = '#27ae60';
+            }
+        });
+
+        // Password strength checker
+        password.addEventListener('input', function() {
+            const value = password.value;
+            const passwordError = document.getElementById('passwordError');
+            let strength = 0;
+
+            if (value.length >= 8) strength++;
+            if (value.match(/[a-z]/) && value.match(/[A-Z]/)) strength++;
+            if (value.match(/[0-9]/)) strength++;
+            if (value.match(/[^a-zA-Z0-9]/)) strength++;
+
+            strengthBar.className = 'password-strength-bar';
+            
+            if (strength === 0 || value.length < 8) {
+                strengthBar.style.width = '0';
+                strengthText.textContent = 'Password must be at least 8 characters';
+                strengthText.style.color = '#666';
+            } else if (strength <= 2) {
+                strengthBar.classList.add('strength-weak');
+                strengthText.textContent = 'Weak password - add numbers and special characters';
+                strengthText.style.color = '#e74c3c';
+            } else if (strength === 3) {
+                strengthBar.classList.add('strength-medium');
+                strengthText.textContent = 'Medium strength - good password';
+                strengthText.style.color = '#f39c12';
+            } else {
+                strengthBar.classList.add('strength-strong');
+                strengthText.textContent = 'Strong password!';
+                strengthText.style.color = '#27ae60';
+            }
+
+            if (value.length < 8) {
+                passwordError.style.display = 'block';
+                password.style.borderColor = '#e74c3c';
+            } else {
+                passwordError.style.display = 'none';
+            }
+        });
+
+        // Confirm password validation
+        confirmPassword.addEventListener('input', function() {
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+            
+            if (confirmPassword.value !== password.value) {
+                confirmPasswordError.style.display = 'block';
+                confirmPassword.style.borderColor = '#e74c3c';
+            } else if (confirmPassword.value.length > 0) {
+                confirmPasswordError.style.display = 'none';
+                confirmPassword.style.borderColor = '#27ae60';
+            }
+        });
+
+        // Terms checkbox validation
+        terms.addEventListener('change', function() {
+            const termsError = document.getElementById('termsError');
+            
+            if (!terms.checked) {
+                termsError.style.display = 'block';
+            } else {
+                termsError.style.display = 'none';
+            }
+        });
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validate all fields
+            let isValid = true;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Email validation
+            if (!emailRegex.test(email.value)) {
+                document.getElementById('emailError').style.display = 'block';
+                email.style.borderColor = '#e74c3c';
+                isValid = false;
+            }
+
+            // First name validation
+            if (firstName.value.trim().length < 2) {
+                document.getElementById('firstNameError').style.display = 'block';
+                firstName.style.borderColor = '#e74c3c';
+                isValid = false;
+            }
+
+            // Last name validation
+            if (lastName.value.trim().length < 2) {
+                document.getElementById('lastNameError').style.display = 'block';
+                lastName.style.borderColor = '#e74c3c';
+                isValid = false;
+            }
+
+            // Gender validation
+            if (gender.value === '') {
+                document.getElementById('genderError').style.display = 'block';
+                gender.style.borderColor = '#e74c3c';
+                isValid = false;
+            }
+
+            // Password validation
+            if (password.value.length < 8) {
+                document.getElementById('passwordError').style.display = 'block';
+                password.style.borderColor = '#e74c3c';
+                isValid = false;
+            }
+
+            // Confirm password validation
+            if (confirmPassword.value !== password.value) {
+                document.getElementById('confirmPasswordError').style.display = 'block';
+                confirmPassword.style.borderColor = '#e74c3c';
+                isValid = false;
+            }
+
+            // Terms validation
+            if (!terms.checked) {
+                document.getElementById('termsError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Simulate account creation
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Creating Account...';
+
+                // Store user data in sessionStorage (simulating registration)
+                const userData = {
+                    email: email.value,
+                    firstName: firstName.value,
+                    lastName: lastName.value,
+                    gender: gender.value
+                };
+                sessionStorage.setItem('currentUser', JSON.stringify(userData));
+                sessionStorage.setItem('isLoggedIn', 'true');
+
+                // Show success message
+                setTimeout(function() {
+                    successMessage.style.display = 'block';
+                    form.style.display = 'none';
+                    
+                    // Redirect to dashboard
+                    setTimeout(function() {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                }, 1000);
+            } else {
+                // Scroll to first error
+                const firstError = document.querySelector('.error-message[style*="display: block"]');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+
+        // Real-time validation feedback
+        const inputs = [email, firstName, lastName, password, confirmPassword];
+        inputs.forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.style.borderColor === 'rgb(231, 76, 60)') {
+                    this.style.borderColor = '#e0e0e0';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
